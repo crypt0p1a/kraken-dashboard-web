@@ -1,0 +1,25 @@
+# The updates of the dependencies, once a week: a pull request per ecosystem, its updates grouped,
+# which the CI checks like any other
+version: 2
+updates:
+  # the crates of the workspace, Cargo.toml and Cargo.lock. The dashboard of kraken-trading-bot, a
+  # commit of its main branch, is moved by hand
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      crates:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "kraken-dashboard*"
+    open-pull-requests-limit: 5
+
+  # the actions of .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
