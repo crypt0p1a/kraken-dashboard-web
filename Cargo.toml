@@ -17,17 +17,17 @@ publish = false
 [dependencies]
 axum = { version = "0.8", default-features = false, features = ["form", "http1", "json", "query", "tokio"] }
 # the password of the dashboard, hashed: argon2id
-argon2 = "0.5"
+argon2 = "0.6"
 # the sessions, at random
-getrandom = "0.2"
+getrandom = "0.4"
 # the password typed to be hashed, never shown
-rpassword = "7"
+rpassword = "8"
 # the pushes come compressed, the screens are kept and served so
 flate2 = "1.1"
 # the pushes of the bot, signed: HMAC-SHA256
 hex = "0.4"
-hmac = "0.12"
-sha2 = "0.10"
+hmac = "0.13"
+sha2 = "0.11"
 serde = { version = "1.0", features = ["derive"] }
 # raw_value: the data of a screen is kept as the bot wrote it, never read
 serde_json = { version = "1.0", features = ["raw_value"] }
@@ -39,4 +39,4 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [dev-dependencies]
-reqwest = { version = "0.13", default-features = false, features = ["gzip", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["form", "gzip", "json"] }

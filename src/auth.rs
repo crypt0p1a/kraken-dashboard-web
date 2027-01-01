@@ -11,8 +11,8 @@
 //!   itself takes its time
 //! - the pushes of the bot have their own signature: no session for them
 
-use argon2::Argon2;
-use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
+use argon2::password_hash::phc::PasswordHash;
+use argon2::{Argon2, PasswordHasher, PasswordVerifier};
 use axum::http::{HeaderMap, header};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, VecDeque};
@@ -37,12 +37,9 @@ pub fn hash_password(password: &str) -> Result<String, String> {
     if password.chars().count() < 12 {
         return Err("12 characters at least".into());
     }
-    let mut random = [0u8; 16];
-    getrandom::getrandom(&mut random).map_err(|error| error.to_string())?;
-    let salt = SaltString::encode_b64(&random).map_err(|error| error.to_string())?;
     Argon2::default()
-        .hash_password(password.as_bytes(), &salt)
-        .map(|it| it.to_string())
+        .hash_password(password.as_bytes())
+        .map(|it: PasswordHash| it.to_string())
         .map_err(|error| error.to_string())
 }
 
@@ -157,7 +154,7 @@ impl Auth {
             .unwrap_or_else(|it| it.into_inner())
             .give_back(from, now);
         let mut bytes = [0u8; 32];
-        getrandom::getrandom(&mut bytes).expect("the randomness of the system");
+        getrandom::fill(&mut bytes).expect("the randomness of the system");
         let token = hex::encode(bytes);
         let mut sessions = self.sessions.lock().unwrap_or_else(|it| it.into_inner());
         sessions.retain(|_, end| *end > now);
@@ -312,5 +309,17 @@ mod tests {
         // as .env holds it, quoted
         assert_eq!(check_hash(&format!("'{hash}'")).unwrap(), hash);
         assert!(check_hash("not a hash").is_err());
+    }
+
+    /// The hash of .env stays the one of the password, whatever the version of argon2
+    #[test]
+    fn opens_with_a_hash_of_argon2_0_5() {
+        let hash = "$argon2id$v=19$m=19456,t=2,p=1$JztB1fUgxTh0OGTruyi5+g$Pzq65xiaJotTetY1SjwROeeLtoX7dqWC6aoqEg5HS6k";
+        let auth = Auth::new(check_hash(hash).unwrap(), true);
+        assert!(auth.log_in("a long enough password", HOME, 0).is_ok());
+        assert_eq!(
+            auth.log_in("another long password", HOME, 0),
+            Err(Refused::WrongPassword)
+        );
     }
 }

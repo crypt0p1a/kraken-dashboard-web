@@ -12,7 +12,7 @@
 //! way can't be sent again, nor one held back to replace a newer one.
 
 use axum::http::{HeaderMap, StatusCode};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 use std::sync::Mutex;
 
