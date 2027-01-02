@@ -58,7 +58,7 @@ Without Docker, the page first, then the backend serving it, `KRAKEN_DASHBOARD_W
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo install --locked trunk --version "~0.21"
+cargo install --locked trunk --version "~0.22"
 (cd front && trunk build --release)   # front/dist
 cargo run --release                   # --listen ADDRESS, KRAKEN_DASHBOARD_WEB_LISTEN, 127.0.0.1:8080 by default
 ```

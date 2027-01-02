@@ -167,7 +167,7 @@ dependencies = [
  "glow",
  "lru 0.16.4",
  "rustc-hash",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "unicode-width",
 ]
 
@@ -179,7 +179,7 @@ checksum = "f21ff1fc630079352bae9b024f85519bf1f641cf7f326623f4c0b59f7ea834fd"
 dependencies = [
  "compact_str",
  "miniz_oxide",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
 ]
 
 [[package]]
@@ -195,7 +195,7 @@ dependencies = [
  "console_error_panic_hook",
  "glow",
  "js-sys",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "unicode-width",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -817,7 +817,7 @@ dependencies = [
  "js-sys",
  "serde",
  "serde_json",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
@@ -1190,13 +1190,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd8ae6a725ed66ecc523fcafd0d3502c686869b65634a5c7e00eb25464ae1d4a"
 dependencies = [
  "hashbrown 0.17.2",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
 ]
 
 [[package]]
 name = "kraken-dashboard"
 version = "0.1.0"
-source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=e63a69381d7300d18cc02799ac2c78e4e91d2032#e63a69381d7300d18cc02799ac2c78e4e91d2032"
+source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=a1e50fba32297727a98de150067740b8baf9c9a1#a1e50fba32297727a98de150067740b8baf9c9a1"
 dependencies = [
  "kraken-dashboard-data",
  "ratatui",
@@ -1209,7 +1209,7 @@ dependencies = [
 [[package]]
 name = "kraken-dashboard-data"
 version = "0.1.0"
-source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=e63a69381d7300d18cc02799ac2c78e4e91d2032#e63a69381d7300d18cc02799ac2c78e4e91d2032"
+source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=a1e50fba32297727a98de150067740b8baf9c9a1#a1e50fba32297727a98de150067740b8baf9c9a1"
 dependencies = [
  "rust_decimal",
  "serde",
@@ -1245,7 +1245,6 @@ dependencies = [
  "gloo-net",
  "gloo-timers",
  "kraken-dashboard",
- "kraken-dashboard-data",
  "ratzilla",
  "serde",
  "serde_json",
@@ -1844,7 +1843,7 @@ dependencies = [
  "kasuari",
  "lru 0.18.5",
  "strum",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "unicode-segmentation",
  "unicode-truncate",
  "unicode-width",
@@ -1923,7 +1922,7 @@ dependencies = [
  "compact_str",
  "console_error_panic_hook",
  "ratatui",
- "thiserror 2.0.31",
+ "thiserror 2.0.32",
  "unicode-width",
  "web-sys",
 ]
@@ -2011,12 +2010,12 @@ dependencies = [
 
 [[package]]
 name = "rtoolbox"
-version = "0.0.6"
+version = "0.0.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a1efe12a1469752d0e6ff5ebec0b6ef4924cc5c4c71046b0ec730040535819d"
+checksum = "6fb768b4677f3225ac2d5817e9402bcac0e377ddb2c709013ff1e9728aa46c03"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -2479,11 +2478,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.31"
+version = "2.0.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57fbff919f794f6ba95147b59dae8081ef492bc1074df2c8b37ce353e448a76c"
+checksum = "9e8694ddce8283bcba300341399ee0ec1700ca7765170f9b03f85e5ec829a35c"
 dependencies = [
- "thiserror-impl 2.0.31",
+ "thiserror-impl 2.0.32",
 ]
 
 [[package]]
@@ -2499,9 +2498,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.31"
+version = "2.0.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "297f3dfdf5dc109245ee931890ac18b1c6f7402c64f9d30f011c9130f85afe1e"
+checksum = "dfb610aeb9fc84e5366be6490386efb0ea1525a3a194ddb143c6b2bfe6478a79"
 dependencies = [
  "proc-macro2",
  "quote",
