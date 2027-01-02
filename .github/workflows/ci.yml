@@ -15,7 +15,7 @@ env:
 jobs:
   lint:
     name: Format and clippy
-    runs-on: ubuntu-latest
+    runs-on: eden
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -30,7 +30,7 @@ jobs:
 
   test:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: eden
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -39,39 +39,41 @@ jobs:
 
   docker:
     name: Docker image
-    runs-on: ubuntu-latest
+    runs-on: eden
     steps:
       - uses: actions/checkout@v7
       - name: Build the image
         run: docker build -t kraken-dashboard-web:ci .
       - name: Answers on its port, and serves its page to whoever logged in
         run: |
+          # a free port of the host: on a self-hosted runner, 8080 may be taken by another service
+          port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
           # a password of the CI only, hashed by the image itself
           line=$(echo "the password of the ci" | docker run --rm -i kraken-dashboard-web:ci hash-password)
           hash=${line#KRAKEN_DASHBOARD_WEB_PASSWORD_HASH=}
           hash=${hash//\'/}
-          docker run -d --rm --name backend -p 127.0.0.1:8080:8080 \
+          docker run -d --rm --name backend -p "127.0.0.1:$port:8080" \
             -e KRAKEN_DASHBOARD_WEB_PUSH_KEY="$(openssl rand -hex 32)" \
             -e KRAKEN_DASHBOARD_WEB_PASSWORD_HASH="$hash" \
             -e KRAKEN_DASHBOARD_WEB_COOKIE_SECURE=false kraken-dashboard-web:ci
           for attempt in $(seq 1 30); do
-            curl -s -o /dev/null http://127.0.0.1:8080/login && break
+            curl -s -o /dev/null http://127.0.0.1:$port/login && break
             sleep 1
           done
           # no session: refused, the page sends to the login
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/version)" = 401
-          test "$(curl -s -o /dev/null -w '%{redirect_url}' http://127.0.0.1:8080/)" = "http://127.0.0.1:8080/login"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$port/version)" = 401
+          test "$(curl -s -o /dev/null -w '%{redirect_url}' http://127.0.0.1:$port/)" = "http://127.0.0.1:$port/login"
           # logged in: the version, the page and its WebAssembly
           curl -sf -c session -o /dev/null --data-urlencode "password=the password of the ci" \
-            http://127.0.0.1:8080/login -w '%{http_code}' | grep -q 303
-          curl -sf -b session http://127.0.0.1:8080/version | grep -q '"version"'
-          page=$(curl -sf -b session http://127.0.0.1:8080/)
+            http://127.0.0.1:$port/login -w '%{http_code}' | grep -q 303
+          curl -sf -b session http://127.0.0.1:$port/version | grep -q '"version"'
+          page=$(curl -sf -b session http://127.0.0.1:$port/)
           wasm=$(echo "$page" | grep -oE 'kraken-dashboard-web-front-[0-9a-f]+_bg\.wasm' | head -1)
           test -n "$wasm"
-          curl -sf -b session -o /dev/null -w '%{content_type}\n' "http://127.0.0.1:8080/$wasm" | grep -q application/wasm
+          curl -sf -b session -o /dev/null -w '%{content_type}\n' "http://127.0.0.1:$port/$wasm" | grep -q application/wasm
           # a push not signed with its key: refused
           test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H 'content-type: application/json' \
-            -d '{"at":1,"views":[]}' http://127.0.0.1:8080/state)" = 401
+            -d '{"at":1,"views":[]}' http://127.0.0.1:$port/state)" = 401
           docker stop backend
       - name: Refuses to start without its key
         run: |
