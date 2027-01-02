@@ -1245,7 +1245,6 @@ dependencies = [
  "gloo-net",
  "gloo-timers",
  "kraken-dashboard",
- "kraken-dashboard-data",
  "ratzilla",
  "serde",
  "serde_json",
