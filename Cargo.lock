@@ -1196,7 +1196,7 @@ dependencies = [
 [[package]]
 name = "kraken-dashboard"
 version = "0.1.0"
-source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=e63a69381d7300d18cc02799ac2c78e4e91d2032#e63a69381d7300d18cc02799ac2c78e4e91d2032"
+source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=a1e50fba32297727a98de150067740b8baf9c9a1#a1e50fba32297727a98de150067740b8baf9c9a1"
 dependencies = [
  "kraken-dashboard-data",
  "ratatui",
@@ -1209,7 +1209,7 @@ dependencies = [
 [[package]]
 name = "kraken-dashboard-data"
 version = "0.1.0"
-source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=e63a69381d7300d18cc02799ac2c78e4e91d2032#e63a69381d7300d18cc02799ac2c78e4e91d2032"
+source = "git+https://github.com/crypt0p1a/kraken-trading-bot?rev=a1e50fba32297727a98de150067740b8baf9c9a1#a1e50fba32297727a98de150067740b8baf9c9a1"
 dependencies = [
  "rust_decimal",
  "serde",
