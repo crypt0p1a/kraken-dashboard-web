@@ -9,13 +9,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+# the jobs only read the repository: nothing is pushed, published or commented
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
 
+# The self-hosted runner (eden) keeps its files between jobs, so the code of a pull request from a
+# fork never runs on it, even once approved: those jobs run on GitHub's ubuntu-latest instead
 jobs:
   lint:
     name: Format and clippy
-    runs-on: eden
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'eden' }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -30,7 +36,7 @@ jobs:
 
   test:
     name: Tests
-    runs-on: eden
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'eden' }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -39,7 +45,7 @@ jobs:
 
   docker:
     name: Docker image
-    runs-on: eden
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'eden' }}
     steps:
       - uses: actions/checkout@v7
       - name: Build the image
