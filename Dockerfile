@@ -8,7 +8,7 @@
 # ---- the page: the dashboard in WebAssembly, built by trunk ----
 # trixie: the wasm-bindgen trunk downloads needs its glibc (2.38 at least)
 FROM rust:1-trixie AS page
-ARG TRUNK_VERSION=0.21.14
+ARG TRUNK_VERSION=0.22.3
 RUN rustup target add wasm32-unknown-unknown \
     && archive="trunk-$(uname -m)-unknown-linux-gnu.tar.gz" \
     && base="https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}" \
@@ -18,7 +18,7 @@ RUN rustup target add wasm32-unknown-unknown \
     && rm "${archive}"
 WORKDIR /build
 COPY . .
-# caches of their own: the two stages run at once, on two versions of glibc
+# caches of their own: the two stages run at once, each on its own target
 RUN --mount=type=cache,id=page-registry,target=/usr/local/cargo/registry \
     --mount=type=cache,id=page-git,target=/usr/local/cargo/git \
     --mount=type=cache,id=page-target,target=/build/target \
@@ -26,7 +26,7 @@ RUN --mount=type=cache,id=page-registry,target=/usr/local/cargo/registry \
     && cp -r dist /page
 
 # ---- the backend ----
-FROM rust:1-bookworm AS builder
+FROM rust:1-trixie AS builder
 WORKDIR /build
 COPY . .
 RUN --mount=type=cache,id=backend-registry,target=/usr/local/cargo/registry \
@@ -36,7 +36,7 @@ RUN --mount=type=cache,id=backend-registry,target=/usr/local/cargo/registry \
     && cp target/release/kraken-dashboard-web /kraken-dashboard-web
 
 # ---- run ----
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian13:nonroot
 COPY --from=builder /kraken-dashboard-web /usr/local/bin/kraken-dashboard-web
 COPY --from=page /page /usr/share/kraken-dashboard-web/page
 # every interface of its container: reached through the port Docker publishes
